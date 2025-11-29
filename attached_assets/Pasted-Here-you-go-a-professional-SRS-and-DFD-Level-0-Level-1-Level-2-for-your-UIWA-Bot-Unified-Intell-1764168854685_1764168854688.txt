@@ -1,0 +1,268 @@
+Here you go — a professional SRS and DFD Level 0, Level 1, Level 2 for your UIWA Bot (Unified Intelligent Workplace Assistant).
+Everything is formatted exactly like a real company submission.
+
+
+---
+
+✅ SOFTWARE REQUIREMENTS SPECIFICATION (SRS)
+
+Project: UIWA Bot — Unified Intelligent Workplace Assistant for Zoho Cliq
+
+
+---
+
+1. Introduction
+
+1.1 Purpose
+
+The purpose of this SRS is to define the functional, non-functional, system, and integration requirements for the UIWA Bot. This bot serves as a unified assistant capable of managing tasks, meetings, workflows, team morale, automation, and communication—all inside Zoho Cliq.
+
+1.2 Scope
+
+UIWA Bot includes the following major modules:
+
+Meeting Intelligence Module
+
+Task & Workflow Automation
+
+AI Message Intelligence
+
+Smart Notification System
+
+Team Sentiment & Workload Analytics
+
+Knowledge Base Builder
+
+Gamification & Productivity Boost
+
+Admin Dashboard
+
+
+The system interacts with:
+
+Zoho Cliq API
+
+Zoho Projects / Tasks
+
+Zoho Calendar
+
+Zoho People (optional)
+
+Zoho WorkDrive (for file saving)
+
+
+
+---
+
+2. System Overview
+
+The bot works as a centralized assistant that:
+✓ Listens to events (messages, meetings, tasks)
+✓ Processes inputs using AI models
+✓ Executes commands
+✓ Generates reports
+✓ Automates workflows
+
+
+---
+
+3. Functional Requirements
+
+3.1 Meeting Intelligence Module
+
+FR-1: Bot records meeting notes in real time.
+FR-2: Bot generates summaries (bullet, paragraph, action-list).
+FR-3: Bot detects speaker sentiment.
+FR-4: Bot automatically assigns tasks from meeting action items.
+
+3.2 AI Task & Workflow Automation
+
+FR-5: Users can create tasks via natural language.
+FR-6: Bot tracks deadlines and progress.
+FR-7: Bot predicts overdue tasks using ML.
+FR-8: Bot performs automated workflows (e.g., update sheets, send reminders).
+
+3.3 AI Message Intelligence
+
+FR-9: Bot analyzes tone in messages (angry, confused, sad, stressed).
+FR-10: Bot flags critical communication.
+FR-11: Bot provides “Rewrite Professionally” suggestions.
+
+3.4 Smart Notification System
+
+FR-12: Bot auto-mutes channels based on user focus mode.
+FR-13: Bot bundles low-priority notifications.
+FR-14: Bot sends important alerts immediately.
+
+3.5 Team Sentiment & Workload Analytics
+
+FR-15: Bot calculates team mood score.
+FR-16: Bot predicts burnout risks.
+FR-17: Bot generates weekly team health reports.
+
+3.6 Knowledge Base Builder
+
+FR-18: Bot extracts knowledge automatically.
+FR-19: Bot creates articles in WorkDrive.
+FR-20: Bot fetches answers on user request.
+
+3.7 Gamification Module
+
+FR-21: Bot gives XP for completing tasks.
+FR-22: Bot awards badges for consistency.
+FR-23: Bot displays leaderboard inside Cliq.
+
+3.8 Admin Features
+
+FR-24: Admin dashboard for reports.
+FR-25: Admin can configure permissions.
+FR-26: Admin can set notification rules.
+
+
+---
+
+4. Non-Functional Requirements
+
+4.1 Performance
+
+Must respond within 2 seconds for simple queries.
+
+Must handle 2000+ tasks per day.
+
+
+4.2 Security
+
+OAuth-based authentication.
+
+No message stored without encryption.
+
+
+4.3 Reliability
+
+99% uptime.
+
+Auto-recovery from failed automation.
+
+
+4.4 Usability
+
+Simple command system (“@UIWA create task”).
+
+Clean dashboard design.
+
+
+
+---
+
+5. System Constraints
+
+Depends on Zoho APIs’ rate limits.
+
+Requires continuous internet connectivity.
+
+ML models run on server; not inside Cliq.
+
+
+
+---
+
+6. Assumptions
+
+Users already use Zoho apps.
+
+Admin has permission to enable bot-level scopes.
+
+
+
+---
+
+MODULES COMPLETED FOR SRS ✔
+
+Would you like this converted into PDF format later?
+
+
+---
+
+✅ DATA FLOW DIAGRAMS (DFD)
+
+LEVEL 0 (Context Diagram)
+
+This shows UIWA Bot as a single system.
+
+┌─────────────────────┐
+       │      Users          │
+       └─────────┬───────────┘
+                 │ Commands / Messages
+                 ▼
+         ┌───────────────────┐
+         │     UIWA Bot      │
+         └───────────────────┘
+                 ▲
+                 │ Responses / Notifications
+       ┌─────────┴───────────┐
+       │ Zoho Services (Tasks,│
+       │ Calendar, WorkDrive) │
+       └──────────────────────┘
+
+
+---
+
+LEVEL 1 DFD (Major Modules)
+
+┌───────────────────────────┐
+                           │        Users              │
+                           └────────────┬──────────────┘
+                                        │
+                              Commands / Events
+                                        ▼
+                           ┌───────────────────────────┐
+                           │         UIWA Bot          │
+                           └─────────┬─────────────────┘
+                   ┌────────────────┼──────────────────────────┐
+                   ▼                ▼                          ▼
+         ┌────────────────┐ ┌────────────────┐      ┌────────────────────┐
+         │ Meeting Module │ │ Task/Workflow  │      │  Message Analyzer  │
+         └────────────────┘ │   Module       │      └────────────────────┘
+                   │                │                          │
+                   ▼                ▼                          ▼
+     ┌────────────────────┐ ┌────────────────────┐ ┌───────────────────────┐
+     │ Summaries, Actions │ │ Tasks, Deadlines   │ │ Tone, Suggestions     │
+     └────────────────────┘ └────────────────────┘ └───────────────────────┘
+
+
+---
+
+LEVEL 2 DFD (Expanded Workflows)
+
+2.1 Meeting Module Deep Flow
+
+User → Join Meeting → UIWA Bot → Speech-to-Text → NLP Engine → Summary Generator → WorkDrive Save → User Output
+
+2.2 Task Automation Flow
+
+User Command → NLP Parser → Task Creator → Zoho Projects API → Task Saved → Notification to User
+
+2.3 Sentiment & Mood Flow
+
+User Messages → Tone Analyzer → Emotion Score Engine → Team Health Calculator → Mood Report → Admin Dashboard
+
+2.4 Knowledge Base Builder Flow
+
+Conversation Logs → Knowledge Extractor → Article Formatter → WorkDrive API → Knowledge Document
+
+
+---
+
+✅ Your SRS + DFD is fully completed.
+
+If you want, I can also generate:
+
+✔ UML Use Case Diagram
+
+✔ Activity Diagrams
+
+✔ ER Diagram for database
+
+✔ Complete Project Documentation (50+ pages)
+
+Just tell me what you need next.
